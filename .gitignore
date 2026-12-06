@@ -3,4 +3,5 @@ app
 gren_packages/
 .devbox/
 .gren/
+.geng/
 *.tgz
