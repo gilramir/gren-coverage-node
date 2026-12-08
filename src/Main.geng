@@ -29,7 +29,6 @@ import Task exposing (Task)
 import Terminal
 
 
-
 -- COMMANDS (one variant per subcommand; each command's `builder` produces this)
 
 
@@ -67,8 +66,7 @@ indexCommand =
 renderTextCommand : AP.Command Path { module_ : Maybe String, top : Maybe Int, all : Bool } Command
 renderTextCommand =
     { word = "text"
-    , arguments =
-        AP.oneArg { value = (AP.pathParser Path.fromPosixString), help = "coverage.json produced by `join`" }
+    , arguments = AP.oneArg { value = (AP.pathParser Path.fromPosixString), help = "coverage.json produced by `join`" }
     , flags =
         AP.initFlags
             (\module_ top all -> { module_ = module_, top = top, all = all })
@@ -92,8 +90,7 @@ renderTextCommand =
 renderLcovCommand : AP.Command Path {} Command
 renderLcovCommand =
     { word = "lcov"
-    , arguments =
-        AP.oneArg { value = (AP.pathParser Path.fromPosixString), help = "coverage.json produced by `join`" }
+    , arguments = AP.oneArg { value = (AP.pathParser Path.fromPosixString), help = "coverage.json produced by `join`" }
     , flags = AP.noFlags
     , commonDescription = Just "Standard LCOV tracefile for genhtml, editor gutters, or CI."
     , summary = "Render coverage.json as an LCOV tracefile to stdout."
@@ -120,7 +117,6 @@ joinCommand =
     }
 
 
-
 -- PARSER (top level = pipeline stages + the `render` group)
 
 
@@ -143,7 +139,6 @@ renderGroup =
     AP.defineGroup
         |> AP.withCommand renderTextCommand
         |> AP.withCommand renderLcovCommand
-
 
 
 -- WIRING

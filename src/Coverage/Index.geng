@@ -1,4 +1,4 @@
-module Coverage.Index exposing (run, resolveSources, indexSources)
+module Coverage.Index exposing (indexSources, resolveSources, run)
 
 {-| `gren-coverage-node index [files…]` — the coverage *denominator*.
 
@@ -237,7 +237,6 @@ parseAndIndex pathStr source =
 
         Ok { ast } ->
             Ok (encodeModule pathStr ast)
-
 
 
 -- INDEX
@@ -641,7 +640,6 @@ renderExpr expr =
 
         Src.When _ ->
             "when …"
-
 
 
 -- ENCODE

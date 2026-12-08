@@ -1,6 +1,16 @@
 module Coverage.Schema exposing
-    ( Coverage, Summary, Module, Fn, Branch, Line, Pos, Tally, State(..)
-    , decoder, stateFromString, stateToString
+    ( Branch
+    , Coverage
+    , Fn
+    , Line
+    , Module
+    , Pos
+    , State(..)
+    , Summary
+    , Tally
+    , decoder
+    , stateFromString
+    , stateToString
     )
 
 {-| The typed contract for `coverage.json` — the file `gren-coverage-node join`
@@ -111,7 +121,6 @@ type alias Coverage =
     , summary : Summary
     , modules : Array Module
     }
-
 
 
 -- DECODERS
@@ -251,7 +260,6 @@ stateDecoder =
                     Nothing ->
                         D.fail ("Unknown coverage state: " ++ raw)
             )
-
 
 
 -- STATE <-> STRING
