@@ -149,7 +149,13 @@ runEngine config flags indexPath =
             (\failure ->
                 when failure is
                     ChildProcess.ProgramError err ->
-                        Task.succeed { out = err.stdout, err = err.stderr, code = err.exitCode }
+                        when err.ending is
+                            ChildProcess.ExitedWith code ->
+                                Task.succeed { out = err.stdout, err = err.stderr, code = code }
+
+                            _ ->
+                                Task.fail
+                                    (Program.ExitMessage ("node " ++ ChildProcess.describeEnding err.ending))
 
                     ChildProcess.InitError err ->
                         Task.fail
