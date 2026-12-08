@@ -23,6 +23,7 @@ import FileSystem.Path as Path exposing (Path)
 import Stream exposing (Writable)
 import Stream.Log
 import Task exposing (Task)
+import UInt8
 
 
 type alias Flags =
@@ -94,10 +95,24 @@ joinWithIndex config flags indexJson =
                                             Task.succeed {}
 
                                         else
-                                            Task.fail (Program.ExitValue result.code)
+                                            Task.fail (Program.ExitValue (exitStatus result.code))
                                     )
                         )
             )
+
+
+{-| The status to end with for the engine's: its own when it is 0 to 255, and
+1, a failure, for one a parent could not read (geng-lang `releasing.md`
+Dnene116), where `UInt8.fromInt` would make a negative one 0, a success.
+-}
+exitStatus : Int -> UInt8
+exitStatus code =
+    when UInt8.fromIntChecked code is
+        Just status ->
+            status
+
+        Nothing ->
+            1
 
 
 {-| Run `node gren-coverage.js …`, capturing its output and exit code as a value
