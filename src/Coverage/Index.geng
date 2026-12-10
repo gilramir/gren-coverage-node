@@ -189,6 +189,9 @@ findSourcesErrorToString err =
         Outline.FileContentNotValidString path ->
             Path.toPosixString path ++ ": file content is not valid UTF-8"
 
+        Outline.SourceLinkNotFollowed { link, reason } ->
+            Path.toPosixString link ++ ": a link that cannot be followed: " ++ reason
+
 
 {-| Print each per-file failure on its own stderr line. -}
 reportErrors : Config -> Array String -> Task x {}
